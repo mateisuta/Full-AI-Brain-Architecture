@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+.git/
+.vscode/
+Scraped_Data/
+Pablo_Library/
+Short_Term_Memory/
+System_Inbox/
+System_Archive/
+server.log
+fastapi.log
+Server_Errors.log

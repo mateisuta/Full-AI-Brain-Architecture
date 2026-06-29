@@ -1,0 +1,16 @@
+pyTelegramBotAPI==4.15.4
+google-generativeai
+fastapi
+uvicorn
+python-dotenv
+duckduckgo-search
+requests
+fpdf
+markdown
+replicate
+passlib
+bcrypt
+pg8000
+SQLAlchemy
+google-genai==2.9.0
+google-cloud-storage

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.db
+.env
+venv/
+env/
+Server_Errors.log
+server.log
+fastapi.log
+.DS_Store
+auth_db.sqlite
+gcp_credentials.json

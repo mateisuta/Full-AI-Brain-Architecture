@@ -1,34 +1,34 @@
-# 🧠 Full AI Brain Architecture
+# 🧠 Full AI Brain Architecture (AntiGravity / Pablo)
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-brightgreen.svg)
 ![Status: Active](https://img.shields.io/badge/Status-Active-success.svg)
 
-**Full AI Brain Architecture** is a highly advanced, biomimetic cognitive framework for autonomous AI systems. Designed to go far beyond simple LLM wrappers or basic RAG implementations (surpassing frameworks like `cognee`), this architecture mimics biological brain functions—complete with a prefrontal cortex, a hippocampus, an ego router, and an autonomic nervous system.
+**Full AI Brain Architecture** is a highly advanced, biomimetic cognitive framework for autonomous AI systems. Designed to go far beyond simple LLM wrappers or basic RAG implementations, this architecture mimics biological brain functions—complete with a prefrontal cortex, a hippocampus, an ego router, an autonomic nervous system, and a suite of isolated cognitive skills (lobes).
 
-This repository serves as a clean, open-source showcase of the core engines powering the system.
+This repository contains the **exact 1:1 code** of the actual system (with API keys redacted).
 
 ---
 
 ## 🧬 Architectural Overview
 
-The AI Brain is divided into distinct "lobes," each responsible for specific cognitive functions:
+The AI Brain is divided into the Core Engine (the brain stem) and the Autonomous Skills (the lobes).
 
-### 1. Ego Router (The Decision Engine)
-Before taking any action, the Ego Router uses an LLM to generate 0.0-1.0 confidence scores for every available lobe (skill) based on the user's intent. If a lobe scores >0.5, it is queued for execution. This prevents rigid, hardcoded execution paths and builds "intuition."
+### 1. The Core Engine (`Pablo_Core/`)
+- **Ego Router (`pablo_server.py`)**: Before taking any action, the Ego Router uses an LLM to generate 0.0-1.0 confidence scores for every available lobe (skill) based on the user's intent. If a lobe scores >0.5, it is queued for execution.
+- **MoE Dispatcher**: Once the Ego Router queues the necessary lobes, the Dispatcher utilizes Python's `asyncio.gather()` to launch all queued lobes simultaneously as highly specialized sub-agents.
+- **Slow Thinking Loop (Ego Re-Alignment)**: For complex tasks, the Brain enters a mandatory recursive loop. It mathematically grades its own output against constraints. If the score is < 95%, it argues with itself in the background and recursively loops until compliance is achieved.
+- **Prefrontal Cortex**: Utilizes short-term working memory scratchpads (temporary `.md` files) to hold complex states, sketch pseudo-code, and manipulate information before finalizing output.
 
-### 2. MoE Dispatcher (Mixture of Experts)
-Once the Ego Router queues the necessary lobes, the MoE Dispatcher utilizes Python's `asyncio.gather()` to launch all queued lobes simultaneously as highly specialized sub-agents in the background.
-
-### 3. Slow Thinking Loop (Ego Re-Alignment)
-For complex reasoning or large generative tasks, the Brain enters a mandatory recursive loop. Speed is sacrificed for quality. The system autonomously mathematically grades its own output against constraints. If the score is < 95%, it argues with itself in the background and recursively loops until it proves total compliance.
-
-### 4. Memory & Hippocampus (Vector DB & Knowledge Graph)
-- **Vector DB (RAG):** Uses local `sentence-transformers` and `ChromaDB` to compare prompt meaning against thousands of chunks of long-term memory.
-- **Knowledge Graph:** Uses `NetworkX` to map extracted `(Subject, Relation, Object)` triples, allowing the AI to understand relationships between disparate concepts.
-
-### 5. Subagent Sandbox (Branch & Auditor)
-When dispatching subagents for massive scraping or risky tasks, the Brain invokes them using a `branch` workspace. Subagents have write access to create temporary files, but only inside their isolated branch. An Auditor/Overseer agent reviews their output and pulls only the approved deliverables to the main system, discarding the branch.
+### 2. Autonomous Skills / Lobes (`AntiGravity_Skills/`)
+The brain is modularly expanded through specialized skills:
+- **Hippocampus (`hippocampus/`)**: Long-term semantic memory combining a local Vector DB (sentence-transformers + ChromaDB) and a Knowledge Graph (NetworkX).
+- **PDF Publisher (`pdf_publisher/`)**: Elite academic PDF engine utilizing a 5-prompt Map-Reduce Agentic Workflow, Typst compilation, and Auto-Correction debugging loops.
+- **Data Organizer / Breadcrumbs (`data_organizer/`)**: Contextual directory organizer that recursively scans, analyzes context, and builds biomimetic macro-buckets to organize data autonomously.
+- **Delegator (`delegator/`)**: Cognitive Overload protection. Calculates "Power Units" based on prompt complexity and forces tasks into a Wait-List Queue when the cognitive threshold is exceeded.
+- **Deep Extractor (`deep_extractor/`)**: General-purpose web extractor that stress-tests extracted facts against strict user constraints before saving raw data.
+- **Documentation Archivist (`documentation_archivist/`)**: The engine that flawlessly remembers everything across sessions by creating massive `.md` logs and extracting metrics in the background.
+- **Sleep Module / Autonomic System**: Background processing loops that run periodically to synthesize memories, analyze logs, and run self-reflection while the user is away.
 
 ---
 
@@ -36,16 +36,10 @@ When dispatching subagents for massive scraping or risky tasks, the Brain invoke
 
 ```text
 Full-AI-Brain-Architecture/
-├── docs/                      # Architectural deep-dives and Mermaid diagrams
-├── lobes/
-│   ├── ego_router/            # Intent mapping and confidence scoring
-│   ├── moe_dispatcher/        # Async multi-agent orchestration
-│   ├── slow_thinking/         # Recursive auto-correction and grading loops
-│   ├── memory_hippocampus/    # ChromaDB RAG and NetworkX graphs
-│   └── subagent_sandbox/      # Workspace isolation and Auditor logic
-├── .env.example               # Environment variables template
-├── requirements.txt           # Python dependencies
-└── README.md                  # This document
+├── Pablo_Core/            # The main backend, FastAPI server, Ego Router, and Dispatcher
+├── AntiGravity_Skills/    # The standalone cognitive lobes and autonomous skills
+├── .env.example           # Environment variables template
+└── README.md              # This document
 ```
 
 ---
@@ -57,15 +51,13 @@ Full-AI-Brain-Architecture/
    git clone https://github.com/yourusername/Full-AI-Brain-Architecture.git
    cd Full-AI-Brain-Architecture
    ```
-2. Install the required dependencies:
+2. Navigate to the core and install dependencies:
    ```bash
+   cd Pablo_Core
    pip install -r requirements.txt
    ```
-3. Set up your environment variables:
-   ```bash
-   cp .env.example .env
-   ```
-4. Add your API keys to the `.env` file and explore the individual lobes!
+3. Set up your environment variables based on `.env.example`.
+4. Run the core FastAPI server to wake the Brain up!
 
 ---
 
